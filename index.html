@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Channel Media Kit &amp; Ad Booking Hub</title>
+  <meta name="description" content="Official advertising rate card, verified audience metrics, and instant promo slot booking." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-elevated: #1a2234;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-active: #ef4444;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #dc2626;
+      --primary-hover: #b91c1c;
+      --gold: #f59e0b;
+      --emerald: #10b981;
+      --radius: 14px;
+      --font-display: 'Bebas Neue', Impact, sans-serif;
+      --font-body: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      background:
+        radial-gradient(900px 500px at 85% -10%, rgba(220, 38, 38, 0.18), transparent 60%),
+        radial-gradient(700px 420px at 10% 10%, rgba(245, 158, 11, 0.08), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 16px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Sticky Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 15, 23, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #991b1b);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 20px;
+      letter-spacing: 0.04em;
+      color: #fff;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 16px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-handle {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .topbar-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 10px 16px;
+      min-height: 44px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: background 180ms ease, transform 180ms ease;
+      white-space: nowrap;
+    }
+
+    .topbar-cta:hover { background: var(--primary-hover); }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 32px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .badge-niche {
+      background: rgba(245, 158, 11, 0.12);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 7vw, 66px);
+      line-height: 0.98;
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+      max-width: 18ch;
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 18px;
+      max-width: 58ch;
+      margin-bottom: 28px;
+    }
+
+    /* Metrics Strip */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .metric-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .metric-value {
+      font-family: var(--font-display);
+      font-size: 34px;
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+    }
+
+    .metric-sub {
+      font-size: 13px;
+      color: #34d399;
+      margin-top: 4px;
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: 32px;
+      letter-spacing: 0.03em;
+      line-height: 1.05;
+    }
+
+    .section-note {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Packages Grid */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .pkg-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      cursor: pointer;
+      transition: border-color 180ms ease, transform 180ms ease, background 180ms ease;
+      position: relative;
+      text-align: left;
+      color: inherit;
+    }
+
+    .pkg-card:hover {
+      border-color: rgba(239, 68, 68, 0.55);
+      background: var(--surface-elevated);
+    }
+
+    .pkg-card.selected {
+      border-color: var(--border-active);
+      background: linear-gradient(180deg, rgba(220, 38, 38, 0.12), var(--surface));
+      box-shadow: 0 12px 32px rgba(220, 38, 38, 0.14);
+    }
+
+    .pkg-pill {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+    }
+
+    .pkg-card.selected .pkg-pill {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .pkg-title {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .pkg-price {
+      font-family: var(--font-display);
+      font-size: 38px;
+      line-height: 1;
+      color: #fff;
+    }
+
+    .pkg-price span {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .pkg-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      color: #cbd5e1;
+      margin-top: 4px;
+      flex: 1;
+    }
+
+    .pkg-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .check-icon {
+      width: 18px;
+      height: 18px;
+      color: var(--emerald);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Booking Panel */
+    .booking-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      margin-bottom: 40px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text);
+      padding: 12px 14px;
+      min-height: 44px;
+      border-radius: 10px;
+      transition: border-color 150ms ease;
+    }
+
+    textarea { min-height: 88px; resize: vertical; }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .summary-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 15px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary-row:last-of-type { border-bottom: none; padding-bottom: 0; }
+
+    .summary-total {
+      font-family: var(--font-display);
+      font-size: 32px;
+      color: var(--gold);
+    }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      cursor: pointer;
+      transition: background 180ms ease;
+    }
+
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary {
+      width: 100%;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: background 180ms ease;
+    }
+
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.12); }
+
+    .helper-note {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Slots Strip */
+    .slots-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .slot-chip {
+      padding: 8px 12px;
+      min-height: 40px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .slot-chip.active {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: var(--gold);
+      color: #fde68a;
+    }
+
+    .slot-chip.booked {
+      opacity: 0.45;
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 40px;
+      color: var(--text-muted);
+      font-size: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .demo-banner {
+      background: rgba(245, 158, 11, 0.1);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.25);
+      color: #fde68a;
+      font-size: 13px;
+      padding: 8px 0;
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--emerald);
+      color: #052e16;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 200ms ease;
+      z-index: 60;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 820px) {
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .packages-grid { grid-template-columns: 1fr; }
+      .booking-panel { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 28px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner" id="demoBanner">
+    Live interactive preview customized for <strong id="bannerChannel">Your Telegram Channel</strong> — connect your live payment &amp; instant Telegram booking link in 24 hours.
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-avatar" id="brandInitials" aria-hidden="true">CH</div>
+        <div class="brand-text">
+          <div class="brand-name" id="topChannelName">Channel Media Kit</div>
+          <div class="brand-handle" id="topChannelHandle">@yourchannel</div>
+        </div>
+      </div>
+      <a href="#book" class="topbar-cta">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
+        Book Ad Slot
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge-row">
+        <span class="badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          Verified Live Audience
+        </span>
+        <span class="badge badge-niche" id="nicheBadge">Sports &amp; Daily Updates</span>
+      </div>
+      <h1>ADVERTISE TO <span id="heroSubs">55,700+</span> ACTIVE SUBSCRIBERS</h1>
+      <p class="hero-sub">
+        Skip back-and-forth DMs. Review verified reach, pick an open promo slot below, and lock your sponsored placement directly with <strong id="heroAdmin">@admin</strong> in under 60 seconds.
+      </p>
+
+      <div class="metrics-grid" aria-label="Channel audience metrics">
+        <div class="metric-card">
+          <div class="metric-label">Subscribers</div>
+          <div class="metric-value" id="statSubs">55,700</div>
+          <div class="metric-sub">Organic Telegram reach</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Avg. Post Views</div>
+          <div class="metric-value" id="statViews">8,400</div>
+          <div class="metric-sub">Verified 24h post reach</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Engagement Rate</div>
+          <div class="metric-value" id="statEng">15.1%</div>
+          <div class="metric-sub">Active daily readers</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Top Region</div>
+          <div class="metric-value" id="statRegion">AFRICA</div>
+          <div class="metric-sub">18–35 mobile-first</div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="packages-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="packages-heading">SELECT AD PACKAGE</h2>
+          <p class="section-note">Tap a package to update your instant booking brief below.</p>
+        </div>
+      </div>
+
+      <div class="packages-grid" id="packagesGrid">
+        <button type="button" class="pkg-card" data-pkg="standard">
+          <span class="pkg-pill">Quick Blast</span>
+          <div class="pkg-title">24h Standard Post</div>
+          <div class="pkg-price" id="priceStandard">$15 <span>/ 24 hours</span></div>
+          <ul class="pkg-features">
+            <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>1 custom photo/text post with direct CTA link</li>
+            <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>1 hour top-of-feed exclusivity</li>
+            <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Live screenshot proof upon posting</li>
+          </ul>
+        </button>
+
+        <button type="button" class="pkg-card selected" data-pkg="pinned">
+          <span class="pkg-pill">Most Popular</span>
+          <div class="pkg-title">48h Pinned Spotlight</div>
+          <div class="pkg-price" id="pricePinned">$28 <span>/ 48 hours</span></div>
+          <ul class="pkg-features">
+            <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Pinned to top of channel for full 48 hours</li>
+            <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Push notification alert to all subscribers</li>
+            <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Repost reminder at hour 24 for 2x CTR</li>
+          </ul>
+        </button>
+
+        <button type="button" class="pkg-card" data-pkg="bundle">
+          <span class="pkg-pill">Max Conversion</span>
+          <div class="pkg-title">Weekend 3-Post Bundle</div>
+          <div class="pkg-price" id="priceBundle">$45 <span>/ Fri–Sun</span></div>
+          <ul class="pkg-features">
+            <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>3 peak-traffic matchday placements</li>
+            <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Pinned throughout weekend fixtures</li>
+            <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>24h &amp; 72h view analytics report</li>
+          </ul>
+        </button>
+      </div>
+    </section>
+
+    <section id="book" aria-labelledby="booking-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="booking-heading">INSTANT SLOT RESERVATION</h2>
+          <p class="section-note">Select an open date and send a pre-formatted booking brief directly to the channel admin.</p>
+        </div>
+      </div>
+
+      <div class="booking-panel">
+        <form id="bookingForm" class="form-grid" novalidate>
+          <div class="field full">
+            <label>Open Promo Slots This Week</label>
+            <div class="slots-strip" id="slotStrip">
+              <button type="button" class="slot-chip booked" disabled>Thu 17 Dec (Full)</button>
+              <button type="button" class="slot-chip active" data-slot="Fri 18 Dec · Peak Evening">Fri 18 Dec</button>
+              <button type="button" class="slot-chip" data-slot="Sat 19 Dec · Matchday">Sat 19 Dec</button>
+              <button type="button" class="slot-chip" data-slot="Sun 20 Dec · Matchday">Sun 20 Dec</button>
+              <button type="button" class="slot-chip" data-slot="Mon 21 Dec · Morning">Mon 21 Dec</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="brandInput">Brand / Project Name</label>
+            <input id="brandInput" type="text" placeholder="e.g. Acme Sports App" required />
+          </div>
+
+          <div class="field">
+            <label for="linkInput">Target URL or @Channel</label>
+            <input id="linkInput" type="text" placeholder="https://t.me/..." required />
+          </div>
+
+          <div class="field full">
+            <label for="notesInput">Ad Copy / Special Instructions</label>
+            <textarea id="notesInput" placeholder="Briefly describe your offer, CTA button text, or preferred posting hour..."></textarea>
+          </div>
+        </form>
+
+        <aside class="summary-box" aria-label="Booking summary">
+          <div class="summary-row">
+            <span>Selected Package</span>
+            <strong id="sumPackage">48h Pinned Spotlight</strong>
+          </div>
+          <div class="summary-row">
+            <span>Reserved Slot</span>
+            <strong id="sumSlot">Fri 18 Dec · Peak Evening</strong>
+          </div>
+          <div class="summary-row">
+            <span>Est. Post Views</span>
+            <strong id="sumReach">8,400 – 16,800</strong>
+          </div>
+          <div class="summary-row">
+            <span>Total Rate</span>
+            <span class="summary-total" id="sumPrice">$28</span>
+          </div>
+
+          <button type="button" class="btn-primary" id="sendTelegramBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            Send Booking via Telegram
+          </button>
+
+          <button type="button" class="btn-secondary" id="copyBriefBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy Formatted Booking Brief
+          </button>
+
+          <p class="helper-note">
+            No upfront card required here — tapping above opens a pre-filled chat with <strong id="noteAdmin">@admin</strong> to confirm payment &amp; creative.
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div id="footerChannel">© 2026 Channel Media Kit · Powered by Telegram Direct Booking</div>
+    <div>Interactive prototype engineered by <strong>Precious Ogungbile</strong></div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Booking brief copied to clipboard</div>
+
+  <script>
+    (function () {
+      const qs = new URLSearchParams(window.location.search);
+      const name = qs.get('name') || 'Premier Football Updates';
+      const rawHandle = (qs.get('handle') || '@footballupdates').replace(/^@/, '');
+      const handle = '@' + rawHandle;
+      const rawAdmin = (qs.get('admin') || rawHandle).replace(/^@/, '');
+      const admin = '@' + rawAdmin;
+      const subs = qs.get('subs') || '55,700';
+      const views = qs.get('views') || '8,400';
+      const eng = qs.get('eng') || '15.1%';
+      const region = (qs.get('region') || 'AFRICA').toUpperCase();
+      const niche = qs.get('niche') || 'Football & Sports Media';
+      const currency = (qs.get('currency') || 'USD').toUpperCase();
+
+      const rateMap = {
+        USD: { sym: '$', std: 15, pin: 28, bnd: 45 },
+        NGN: { sym: '₦', std: 15000, pin: 28000, bnd: 45000 },
+        GHS: { sym: 'GH₵', std: 220, pin: 400, bnd: 650 },
+        KES: { sym: 'KSh ', std: 2000, pin: 3600, bnd: 5800 },
+        ZAR: { sym: 'R', std: 280, pin: 500, bnd: 820 }
+      };
+      const rates = rateMap[currency] || rateMap.USD;
+      const fmt = (n) => `${rates.sym}${n.toLocaleString()}`;
+
+      const initials = name
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((w) => w[0].toUpperCase())
+        .join('') || 'CH';
+
+      document.title = `${name} (${handle}) — Official Ad Rate Card & Booking`;
+      document.getElementById('bannerChannel').textContent = `${name} (${handle})`;
+      document.getElementById('brandInitials').textContent = initials;
+      document.getElementById('topChannelName').textContent = name;
+      document.getElementById('topChannelHandle').textContent = handle;
+      document.getElementById('nicheBadge').textContent = niche;
+      document.getElementById('heroSubs').textContent = `${subs}+`;
+      document.getElementById('heroAdmin').textContent = admin;
+      document.getElementById('noteAdmin').textContent = admin;
+      document.getElementById('statSubs').textContent = subs;
+      document.getElementById('statViews').textContent = views;
+      document.getElementById('statEng').textContent = eng;
+      document.getElementById('statRegion').textContent = region;
+      document.getElementById('footerChannel').textContent = `© 2026 ${name} (${handle}) · Official Media Kit`;
+
+      document.getElementById('priceStandard').innerHTML = `${fmt(rates.std)} <span>/ 24 hours</span>`;
+      document.getElementById('pricePinned').innerHTML = `${fmt(rates.pin)} <span>/ 48 hours</span>`;
+      document.getElementById('priceBundle').innerHTML = `${fmt(rates.bnd)} <span>/ Fri–Sun</span>`;
+
+      const numViews = parseInt(String(views).replace(/[^\d]/g, ''), 10) || 5000;
+      const pkgDetails = {
+        standard: { label: '24h Standard Post', price: fmt(rates.std), mult: [0.9, 1.3] },
+        pinned: { label: '48h Pinned Spotlight', price: fmt(rates.pin), mult: [1.4, 2.2] },
+        bundle: { label: 'Weekend 3-Post Bundle', price: fmt(rates.bnd), mult: [2.5, 3.8] }
+      };
+
+      let selectedPkg = 'pinned';
+      let selectedSlot = 'Fri 18 Dec · Peak Evening';
+
+      function updateSummary() {
+        const p = pkgDetails[selectedPkg];
+        document.getElementById('sumPackage').textContent = p.label;
+        document.getElementById('sumSlot').textContent = selectedSlot;
+        document.getElementById('sumPrice').textContent = p.price;
+        const low = Math.round(numViews * p.mult[0]).toLocaleString();
+        const high = Math.round(numViews * p.mult[1]).toLocaleString();
+        document.getElementById('sumReach').textContent = `${low} – ${high}`;
+      }
+
+      document.querySelectorAll('.pkg-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.pkg-card').forEach((c) => c.classList.remove('selected'));
+          card.classList.add('selected');
+          selectedPkg = card.dataset.pkg;
+          updateSummary();
+        });
+      });
+
+      document.querySelectorAll('.slot-chip:not(.booked)').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.slot-chip').forEach((c) => c.classList.remove('active'));
+          chip.classList.add('active');
+          selectedSlot = chip.dataset.slot;
+          updateSummary();
+        });
+      });
+
+      function buildMessage() {
+        const brand = document.getElementById('brandInput').value.trim() || '[Brand Name]';
+        const link = document.getElementById('linkInput').value.trim() || '[Target Link]';
+        const notes = document.getElementById('notesInput').value.trim() || 'Ready to share creative upon confirmation.';
+        const p = pkgDetails[selectedPkg];
+        return [
+          `AD BOOKING REQUEST — ${name} (${handle})`,
+          `Package: ${p.label} (${p.price})`,
+          `Preferred Slot: ${selectedSlot}`,
+          `Brand: ${brand}`,
+          `Link: ${link}`,
+          `Notes: ${notes}`
+        ].join('\n');
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2400);
+      }
+
+      document.getElementById('sendTelegramBtn').addEventListener('click', () => {
+        const text = encodeURIComponent(buildMessage());
+        window.open(`https://t.me/${rawAdmin}?text=${text}`, '_blank', 'noopener');
+      });
+
+      document.getElementById('copyBriefBtn').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(buildMessage());
+          showToast('Booking brief copied to clipboard');
+        } catch {
+          showToast('Select and copy your booking brief');
+        }
+      });
+
+      updateSummary();
+    })();
+  </script>
+</body>
+</html>
